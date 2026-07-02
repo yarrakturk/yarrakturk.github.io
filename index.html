@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fent.ez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: #000;
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #e8e6e0;
+  }
+
+  /* ---------- background clouds ---------- */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .cloud {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+
+  .cloud--navy {
+    top: -10%;
+    left: -10%;
+    width: 70vw;
+    height: 30vw;
+    background: radial-gradient(ellipse at center, #2b3a5c 0%, transparent 70%);
+    animation: drift1 46s ease-in-out infinite;
+  }
+
+  .cloud--navy2 {
+    top: 2%;
+    left: 30%;
+    width: 60vw;
+    height: 22vw;
+    background: radial-gradient(ellipse at center, #24304d 0%, transparent 70%);
+    opacity: 0.4;
+    animation: drift2 60s ease-in-out infinite;
+  }
+
+  .cloud--teal {
+    top: -8%;
+    right: -12%;
+    width: 34vw;
+    height: 34vw;
+    background: radial-gradient(circle at center, #1e6f5c 0%, transparent 70%);
+    opacity: 0.5;
+    animation: drift3 50s ease-in-out infinite;
+  }
+
+  .cloud--purple {
+    bottom: -15%;
+    left: -8%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle at center, #3a2a55 0%, transparent 70%);
+    opacity: 0.35;
+    animation: drift4 55s ease-in-out infinite;
+  }
+
+  @keyframes drift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(3vw, 2vh) scale(1.05); }
+  }
+  @keyframes drift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-4vw, 1vh) scale(1.03); }
+  }
+  @keyframes drift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-2vw, 3vh) scale(1.08); }
+  }
+  @keyframes drift4 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(2vw, -2vh) scale(1.06); }
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- content ---------- */
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12vh 24px 6vh;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+
+  .site-name {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #a97cf0;
+    text-shadow: 0 0 24px rgba(169, 124, 240, 0.35);
+  }
+
+  .clock {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #f2f0ea;
+  }
+
+  .discord-link {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #3fd8d0;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .discord-link:hover {
+    border-color: #3fd8d0;
+    opacity: 0.85;
+  }
+
+  /* ---------- copy script ---------- */
+  .script-box {
+    margin-top: 64px;
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .script-box code {
+    font-size: 12.5px;
+    color: #9d9a92;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #000;
+    background: #a97cf0;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+
+  .copy-btn:hover { background: #bb95f5; }
+  .copy-btn:active { transform: scale(0.96); }
+
+  .copy-btn.copied { background: #3fd8d0; }
+
+  /* ---------- supported games ---------- */
+  .games-section {
+    margin-top: 56px;
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+  }
+
+  .games-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #6b6960;
+    margin-bottom: 20px;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .game-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #d7d5cd;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .game-chip:hover {
+    border-color: rgba(169, 124, 240, 0.5);
+    background: rgba(169, 124, 240, 0.06);
+  }
+
+  .game-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3fd8d0;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .site-name { font-size: 26px; }
+    .script-box { flex-direction: column; align-items: stretch; }
+    .copy-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sky">
+    <div class="cloud cloud--navy"></div>
+    <div class="cloud cloud--navy2"></div>
+    <div class="cloud cloud--teal"></div>
+    <div class="cloud cloud--purple"></div>
+  </div>
+  <div class="grain"></div>
+
+  <div class="content">
+
+    <div class="hero">
+      <div class="site-name">fent.ez</div>
+      <div class="clock" id="clock">--:--:-- --</div>
+      <a class="discord-link" href="#" id="discord-link">join discord</a>
+    </div>
+
+    <div class="script-box">
+      <code id="script-text">soon</code>
+      <button class="copy-btn" id="copy-btn">copy script</button>
+    </div>
+
+    <div class="games-section">
+      <div class="games-label">supported games</div>
+      <div class="games-grid" id="games-grid"></div>
+    </div>
+
+  </div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12;
+    if (h === 0) h = 12;
+    document.getElementById('clock').textContent =
+      String(h).padStart(2, '0') + ':' + m + ':' + s + ' ' + ampm;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  const games = [
+   	'IQ Test Laser Tower'
+  ];
+
+  const grid = document.getElementById('games-grid');
+  games.forEach(name => {
+    const chip = document.createElement('div');
+    chip.className = 'game-chip';
+    chip.innerHTML = '<span class="game-dot"></span><span>' + name + '</span>';
+    grid.appendChild(chip);
+  });
+
+  const copyBtn = document.getElementById('copy-btn');
+  const scriptText = document.getElementById('script-text').textContent;
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(scriptText).then(() => {
+      copyBtn.textContent = 'copied!';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'copy script';
+        copyBtn.classList.remove('copied');
+      }, 1500);
+    });
+  });
+</script>
+
+</body>
+</html>
